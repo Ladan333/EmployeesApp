@@ -1,0 +1,21 @@
+﻿@model Employee[]
+
+
+<h3>Clocked in employees:</h3>
+@foreach (Employee e in Model)
+{
+    if (e.ClockedIn == true)
+    {
+        <li>@e.Name, @e.Id</li>
+        <a asp-controller="Employees" asp-action="ChangeClockedInStatus" asp-route-id="@e.Id">Clock out.</a>
+    }
+}
+<h3>Clocked out employees:</h3>
+@foreach (Employee e in Model)
+{
+    if (e.ClockedIn == false)
+    {
+        <li>@e.Name, @e.Id</li>
+        <a asp-controller="Employees" asp-action="ChangeClockedInStatus" asp-route-id="@e.Id">Clock In.</a>
+    }
+}

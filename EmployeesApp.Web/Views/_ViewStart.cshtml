@@ -1,0 +1,6 @@
+﻿@{
+    Layout = "_Layout";
+
+    var p = Context.Request.Path.Value.ToLowerInvariant();
+    ViewBag.Title = p;
+}

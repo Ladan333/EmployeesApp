@@ -1,0 +1,18 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="https://unpkg.com/@@picocss/pico@@latest/css/pico.classless.min.css">
+</head>
+<body>
+    <div style="margin: 50px;">
+        @RenderBody()
+    </div>
+    <a asp-controller="Employees" asp-action="Index">Home</a>
+    <a asp-controller="Employees" asp-action="Create">Create Employee</a>
+    <a asp-controller="Employees" asp-action="ClockInOut">Clock in and out</a>
+    <partial name="_TimeBox" model="DateTime.Now" />
+    <footer>Copyright Information.</footer>
+    @RenderSection("scripts", false)
+</body>
+</html>
