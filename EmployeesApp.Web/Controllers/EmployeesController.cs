@@ -6,12 +6,19 @@ namespace EmployeesApp.Web.Controllers
 {
     public class EmployeesController : Controller
     {
-        static EmployeeService service = new EmployeeService();
+        private readonly EmployeeService _employeeService;
+
+        //static EmployeeService service = new EmployeeService();
+
+        public EmployeesController(EmployeeService employeeService1)
+        {
+            _employeeService = employeeService1;
+        }
 
         [HttpGet("")]
         public IActionResult Index()
         {
-            var model = service.GetAll();
+            var model = _employeeService.GetAll();
 
             return View(model);
         }
@@ -28,28 +35,28 @@ namespace EmployeesApp.Web.Controllers
             if (!ModelState.IsValid)
                 return View();
 
-            service.Add(employee);
+            _employeeService.Add(employee);
             return RedirectToAction(nameof(Index));
         }
 
         [HttpGet("details/{id}")]
         public IActionResult Details(int id)
         {
-            var model = service.GetById(id);
+            var model = _employeeService.GetById(id);
             return View(model);
         }
 
         [HttpGet("clockInOut")]
         public IActionResult ClockInOut()
         {
-            var model = service.GetAll();
+            var model = _employeeService.GetAll();
             return View(model);
         }
 
         [HttpGet("changeClockedInStatus/{id}")]
         public IActionResult ChangeClockedInStatus(int id)
         {
-            service.ChangeClockedInStatus(id);
+            _employeeService.ChangeClockedInStatus(id);
             return RedirectToAction(nameof(ClockInOut));
         }
     }
